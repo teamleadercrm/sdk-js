@@ -13,7 +13,7 @@ workflows:
         - 'actions/setup-node@v7'
     '.github/workflows/create-tag.yaml':
         - 'actions/checkout@v7'
-        - 'mikepenz/release-changelog-builder-action@v6.5.0'
+        - 'mikepenz/release-changelog-builder-action@v6.6.0'
         - 'peter-murray/workflow-application-token-action@v5'
         - 'rickstaa/action-contains-tag@v1'
         - 'softprops/action-gh-release@v3'
@@ -51,9 +51,9 @@ dependencies:
         commit: 'sha1-0fd2f4369c5d6bcfcde6091a7c527d810b9b5c3f'
         owner_id: 43779360
         repo_id: 235231513
-    'mikepenz/release-changelog-builder-action@v6.5.0':
-        ref: 'v6.5.0'
-        commit: 'sha1-b0db9d18b53447ef9f940a46c8f31653c4d9f621'
+    'mikepenz/release-changelog-builder-action@v6.6.0':
+        ref: 'v6.6.0'
+        commit: 'sha1-fd5e5bd95bc816fdb5da704f80acfdb18895aca6'
         owner_id: 1476232
         repo_id: 304553152
     'peter-murray/workflow-application-token-action@v5':
