@@ -17,6 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
+        id: setup-node
         with:
           node-version-file: .nvmrc
           registry-url: 'https://registry.npmjs.org'
@@ -28,11 +29,11 @@ jobs:
         with:
           # caching node_modules
           path: node_modules
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/yarn.lock') }}
+          key: ${{ runner.os }}-node-${{ steps.setup-node.outputs.node-version }}-build-${{ env.cache-name }}-${{ hashFiles('**/yarn.lock') }}
           restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-
+            ${{ runner.os }}-node-${{ steps.setup-node.outputs.node-version }}-build-${{ env.cache-name }}-
+            ${{ runner.os }}-node-${{ steps.setup-node.outputs.node-version }}-build-
+            ${{ runner.os }}-node-${{ steps.setup-node.outputs.node-version }}-
       - name: Install dependencies
         if: steps.cache-nodemodules.outputs.cache-hit != 'true'
         run: yarn install --frozen-lockfile
